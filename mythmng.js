@@ -53,39 +53,26 @@ $('.thumbcover').on('mouseout', function() {
  });
 
 $('#id_mythfill').on('click', function() {
-	var type = $(this).val();
-	$.ajax({ 
-		type: "POST",
-		url: "/mythmng/systemBE.php",
-		dataType: "json", 
-		data: { 
-				request: "mythfilldatabase",
-				type: type,
-                action: "start"
-			  },
-		success: function( response ) {
-			console.log(response);
-			if(response.error) {
-//				$('#homeout').html("<pre>"+response.out+"</pre>");
-				$('#divmsg').html(getAlert(response.message));	
-				return;
-			}		
-			$('#divdeb').empty();
-			$('#divmsg').empty();
-			var out = JSON.parse(response.out);
-			$('#divmsg').html(getInfo(response.message));
-            
-			if(debug) $('#divdeb').html(getInfo(response.debug));
-									
-		},
-		progress: function (e) {
-			console.log(e);
-		},
-		error: function( request, error ) {
-			$('#divmsg').html(getAlert(error));			
-		}
-	});
-	
+    var button = $(this).prop('disabled', true);
+    var url = 'https://' + window.location.hostname + ':18800/mythfilldatabase/';
+
+    function showResult(response) {
+        $('#divdeb').empty();
+        $('#divmsg').html(response.error ? getAlert(response.message) : getInfo(response.message));
+        $('<a>', { href: url + 'log', text: 'View mythfilldatabase log', target: '_blank',
+                    rel: 'noopener' }).appendTo('#divmsg');
+    }
+
+    $.ajax({
+        type: 'POST',
+        url: url,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        dataType: 'json'
+    }).done(showResult).fail(function(xhr) {
+        showResult(xhr.responseJSON || {error: true, message: 'Cannot reach Flask01be'});
+    }).always(function() {
+        button.prop('disabled', false);
+    });
 });
  
  

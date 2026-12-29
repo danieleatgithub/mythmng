@@ -414,50 +414,6 @@ if($_POST['request'] == "dwl_backup") {
 
 }
 
-if($_POST['request'] == "mythfilldatabase") {
-	if(!isset($_POST['action'])) _exit_on_parameter_error($response_array);	
-	$action   = $_POST['action'];
-	if(!in_array($action,array("start","status"))) _exit_on_parameter_error($response_array);
-    
-    $error = true;     
-	$log_file = $_mythmng['www'].$_mythmng['local_log']. "mythfilldatabase.log";
-	$pid_file = $_mythmng['www'].$_mythmng['local_log']. "mythfilldatabase.pid";
-    $log_link = '<a href="'.$_mythmng['local_log'].'mythfilldatabase.log" > See mythfilldatabase log</a>';
-    $cmd_status = "ps aux | /bin/grep mythfilldatabase | /bin/grep -v grep";
-    
-    $raw_text = shell_exec($cmd_status);
-    if(empty($raw_text))  $is_running=0;
-    else                  $is_running=1;
-    
-    if($action == "start" ) {
-        if($is_running==0 ) {
-            $cmd_start = "/usr/bin/sudo -u mythtv /bin/sh -c 'echo $$ > ".$pid_file. "; /usr/bin/mythfilldatabase > ".$log_file. " &'";
-            $raw_text = shell_exec($cmd_start);
-            sleep(1);
-            if(empty(shell_exec($cmd_status)))  { 
-                $message = "Start Failed<br>".$log_link;
-            } else {
-                $message = "mythfilldatabase started<br>".$log_link;
-                $error = false;    
-            }        
-        } else {
-            $message = "Already Runnig<br>".$log_link;
-        }
-    }
-    
-	$rout['info'] = "Started<br>".$log_link;
-    
-	$response_array['out'] = json_encode($rout);
-	$response_array['count'] = count($rout);	
-	$response_array['message']=$message;
-	$response_array['error']=$error;
-	$response_array['debug']=$raw_text;
-	header('Content-type: application/json');
-	echo json_encode($response_array);	
-	exit;
-
-}
-
 // Unknown request
 $response_array['error']=true;
 $response_array['count'] = 0;
