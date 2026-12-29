@@ -220,7 +220,6 @@ function buildViewRecorded(id,recorded,channel,screenshot) {
 	obj.find('#idrshoot').attr('fanart',screenshot);
 	obj.find('#idredit').attr('index',id);
 	obj.find('#idrplay').attr('playid',recorded['recordedid']);
-	obj.find('#idrcutter').attr('cutterid',recorded['recordedid']);
 	obj.find('#idrtitle').html(recorded['title']);
 	obj.find('#idrsubtitle').html(recorded['subtitle']);
 	obj.find('#idrdetails').html(channel+" "+recorded['starttime']+" "+recorded['category']+" ["+recorded['srcfile']+"]" );

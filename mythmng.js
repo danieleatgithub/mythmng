@@ -205,31 +205,6 @@ $('.movieplay').on('click', function() {
 	});
  });
 
-  // start cutter da fare
-$('.cutter').on('click', function() {
-	var cutterid = $(this).attr('cutterid');
-	var type = $(this).attr('type');
-    console.log(cutterid)
-    console.log(type)
-	$.ajax({ 
-		type: "POST",
-        crossDomain: true,
-		url: "http://" + window.location.host + ":18800/cut_recording", 
-		dataType: "json", 
-		data: { 
-				videoid: cutterid,
-		},
-		success: function( response ) {
-			info = JSON.parse(response.out);
-			console.log(response);
-			if(debug) $('#divdeb').html(getInfo(response.debug));
-		},
-		error: function( request, error ) {
-			console.log(error);
-		}
-    });    
- });
- 
 $('.recordededit').on('click', function() { 
 	var index = $(this).attr('index');
 	// console.log(recordings);
